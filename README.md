@@ -27,7 +27,7 @@ Taxonomic Consistency Test requires several R packages to run. We recommend you 
 ## <a id="inout">Input and Output Files</a>
 
 ### Input Files
-To run Taxonomic Consistency Test, users are required to provide a directory of gene trees and metadata file for all tips on the trees (see <a href="./config.yaml">`config.yaml`</a>). The metadata file should have a `sample` column, as well as separate columns for individual taxonomic ranks to be tested (e.g., genus, species). For example:
+To run Taxonomic Consistency Test, users are required to provide a directory of gene trees and metadata file (in tab-delimited format) for all tips on the trees (see <a href="./config.yaml">`config.yaml`</a>). The metadata file should have a `sample` column, as well as separate columns for individual taxonomic ranks to be tested (e.g., genus, species). For example:
 
 - `dir_gene_tree`
     ```
@@ -108,4 +108,4 @@ Running Taxonomic Consistency Test will create an output folder that consists of
 10. Anthropic. (<a href="https://claude.ai/">2026</a>). Claude 4.6 Sonnet was used to generate `config.yaml` and `run_pipeline.R`. 
 
 ---
-*Last update: 12 September 2026 by Jeremias Ivan*
+*Last update: 21 September 2026 by Jeremias Ivan*
