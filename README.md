@@ -2,6 +2,9 @@
 
 **Taxonomic Consistency Test** is an R pipeline to measure the variation of per-tip taxonomic placements across gene trees. It requires a set of gene trees as input, as well as the taxonomic groups for every sample on the trees. It is mainly developed and tested using Linux, so there might be incompatibilities using MacOS and Windows.
 
+![Overview of the Taxonomic Consistency Test](./example_workflow.jpg)
+<b>Overview of the taxonomic consistency test. </b> For a species of interest (A, red), we first identify its three nearest neighbours in each of the six hypothetical gene trees (blue). We then tally the neighbours' subgenus assignments based on the input table, and record the majority subgenus per locus. Here, the taxonomic consistency score is the percentage of loci whose majority subgenus matches the one assigned to species A, which is 83.33 %.
+
 ## Table of Content
 - <a href="#prereqs">Prerequisites</a>
 - <a href="#inout">Input and Output Files</a>
@@ -108,4 +111,4 @@ Running Taxonomic Consistency Test will create an output folder that consists of
 10. Anthropic. (<a href="https://claude.ai/">2026</a>). Claude 4.6 Sonnet was used to generate `config.yaml` and `run_pipeline.R`. 
 
 ---
-*Last update: 21 September 2026 by Jeremias Ivan*
+*Last update: 11 December 2026 by Jeremias Ivan*
