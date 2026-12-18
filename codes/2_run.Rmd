@@ -44,6 +44,11 @@ df_pop <- NULL
 if (params$ignore_same_population) {
     if (file.exists(params$file_population_metadata) && params$file_population_metadata!="") {
         df_pop <- data.table::fread(params$file_population_metadata)
+        if (!all(c("sample", "pop") %in% colnames(df_pop))) {
+            log4r::error(fn_logger, "Error: population metadata must have 'sample' and 'pop' columns. Exited.")
+            knitr::knit_exit()
+        }
+
     } else {
         log4r::error(fn_logger, "Error: invalid population metadata file. Exited.")
         knitr::knit_exit()
@@ -113,7 +118,12 @@ df_all_hits <- foreach(fn_tree = ls_trees, .combine='rbind', .export="f_extract_
 
         # iterate over number of neighbours
         for (n in params$n_neighbour) {
-            df_hits_temp <- f_extract_closest_group(dist_to_tips, n, params$taxonomic_rank, df_metadata, params$keep_ties) %>%
+            df_hits_temp <- f_extract_closest_group(dist_to_tips, n, params$taxonomic_rank, df_metadata, params$keep_ties)
+            if (is.null(df_hits_temp)) {
+                next
+            }
+
+            df_hits_temp <- df_hits_temp %>%
                                 mutate(tips=tips, locus=locus, n_tips=length(tre$tip.label), n_neighbour=n) %>%
                                 select(tips, locus, n_tips, n_neighbour, rank_level, weight, !!!syms(params$taxonomic_rank))
 

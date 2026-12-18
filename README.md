@@ -50,7 +50,7 @@ To run Taxonomic Consistency Test, users are required to provide a directory of 
     | SpeciesC_Sample01     | GenusY        | SpeciesC   |
     | ...                   | ...           | ...        |
 
-If a species consists of multiple samples or replicates, each sample can have an inflated score as these samples are likely to cluster together across individual gene trees. To exclude same-species (or same-population) samples during the majority group assignment, users can provide a `file_population_metadata` and set `ignore_same_population = TRUE`. For example:
+If a species consists of multiple samples or replicates, each sample can have an inflated score as these samples are likely to cluster together across individual gene trees. To exclude same-species (or same-population) samples before the neighbour search, users can provide a `file_population_metadata` and set `ignore_same_population = TRUE`. For example:
 
 - `file_population_metadata`
     | sample                | pop       |
@@ -58,6 +58,8 @@ If a species consists of multiple samples or replicates, each sample can have an
     | SpeciesA_Sample01     | Pop1      |
     | SpeciesA_Sample02     | Pop1      |
     | ...                   | ...       |
+
+*Note: `file_population_metadata` does <b>not</b> have to store the population of all samples. In addition, one sample can be assigned to multiple populations.*
 
 ### Output Files
 Running Taxonomic Consistency Test will create an output folder that consists of:
