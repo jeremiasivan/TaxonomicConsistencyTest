@@ -23,6 +23,8 @@ params:
 
   # [Optional]
   file_list_tips: ""
+  ignore_same_population: FALSE
+  file_population_metadata: ""
   
   # --- Parameters ----------------------------------------------
   n_neighbour: !r c(1, 5)

@@ -50,6 +50,15 @@ To run Taxonomic Consistency Test, users are required to provide a directory of 
     | SpeciesC_Sample01     | GenusY        | SpeciesC   |
     | ...                   | ...           | ...        |
 
+If a species consists of multiple samples or replicates, each sample can have an inflated score as these samples are likely to cluster together across individual gene trees. To exclude same-species (or same-population) samples during the majority group assignment, users can provide a `file_population_metadata` and set `ignore_same_population = TRUE`. For example:
+
+- `file_population_metadata`
+    | sample                | pop       |
+    | --------------------- | --------- |
+    | SpeciesA_Sample01     | Pop1      |
+    | SpeciesA_Sample02     | Pop1      |
+    | ...                   | ...       |
+
 ### Output Files
 Running Taxonomic Consistency Test will create an output folder that consists of:
 - `allhits/` : all hits (i.e., closest taxa) for individual tips across all gene trees
@@ -111,4 +120,4 @@ Running Taxonomic Consistency Test will create an output folder that consists of
 10. Anthropic. (<a href="https://claude.ai/">2026</a>). Claude 4.6 Sonnet was used to generate `config.yaml` and `run_pipeline.R`. 
 
 ---
-*Last update: 11 December 2026 by Jeremias Ivan*
+*Last update: 18 December 2026 by Jeremias Ivan*

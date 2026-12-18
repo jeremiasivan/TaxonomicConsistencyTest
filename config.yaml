@@ -17,7 +17,9 @@ dir_gene_tree: ""                        # path to gene tree files
 file_taxonomy_metadata: ""               # path to sample metadata (in tab-delimited format)
 
 # [Optional]
-file_list_tips: ""          # list of tips to test with one tip per line (default: "" (all))
+file_list_tips: ""             # list of tips to test with one tip per line (default: "" (all))
+ignore_same_population: FALSE  # ignore samples from the same population (default: FALSE)
+file_population_metadata: ""   # tab-delimited population metadata (required if ignore_same_population = TRUE)
 
 # --- Parameters ---------------------------------------------
 n_neighbour:     [1,5]      # number of closest taxa per sample (default: 1,5)

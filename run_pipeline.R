@@ -90,7 +90,9 @@ render_params <- list(
   dir_gene_tree           = cfg$dir_gene_tree,
   file_taxonomy_metadata  = cfg$file_taxonomy_metadata,
 
-  file_list_tips       = f_get_param(cfg$file_list_tips, ""),
+  file_list_tips           = f_get_param(cfg$file_list_tips, ""),
+  ignore_same_population   = as.logical(f_get_param(cfg$ignore_same_population, FALSE)),
+  file_population_metadata = f_get_param(cfg$file_population_metadata, ""),
 
   n_neighbour          = unlist(f_get_param(cfg$n_neighbour, list(1,5))),
   taxonomic_rank       = cfg$taxonomic_rank,

@@ -39,6 +39,17 @@ if (file.exists(params$file_list_tips) && params$file_list_tips!="") {
     }
 }
 
+# open population metadata
+df_pop <- NULL
+if (params$ignore_same_population) {
+    if (file.exists(params$file_population_metadata) && params$file_population_metadata!="") {
+        df_pop <- data.table::fread(params$file_population_metadata)
+    } else {
+        log4r::error(fn_logger, "Error: invalid population metadata file. Exited.")
+        knitr::knit_exit()
+    }
+}
+
 # output files
 fn_prefix_output <- file.path(dir_allhits, params$prefix)
 ```
@@ -89,6 +100,16 @@ df_all_hits <- foreach(fn_tree = ls_trees, .combine='rbind', .export="f_extract_
         # extract distances from the tip
         dist_to_tips <- dist_matrix[tips, ]
         dist_to_tips <- dist_to_tips[names(dist_to_tips) != tips]
+
+        # exclude samples from the same population
+        if (!is.null(df_pop)) {
+            tips_pop     <- df_pop %>% filter(sample == tips) %>% pull(pop)
+
+            if (length(tips_pop) > 0) {
+                ls_pop_tips  <- df_pop %>% filter(pop %in% tips_pop) %>% pull(sample) %>% unique()
+                dist_to_tips <- dist_to_tips[!names(dist_to_tips) %in% ls_pop_tips]
+            }
+        }
 
         # iterate over number of neighbours
         for (n in params$n_neighbour) {
